@@ -1,6 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Layout from '../components/Layout/Layout'
-import IndexPage from '../pages/Index'
 
 // Auth
 import LoginStaff from '../pages/LoginStaff'
@@ -12,16 +11,21 @@ import LoginCEO from '../pages/LoginCEO'
 import { RequireAuth } from './RequireAuth'
 import Clock from '../pages/Staff/Clock'
 import StaffDashboard from '../pages/Staff/Dashboard'
+import RequestLeave from '../pages/Staff/RequestLeave'
 import ManagerDashboard from '../pages/Manager/Dashboard'
+import LeaveRequests from '../pages/Manager/LeaveRequests'
 import AdminDashboard from '../pages/Admin/Dashboard'
+import RegisterStaff from '../pages/Admin/RegisterStaff'
 import ManageStaff from '../pages/Admin/ManageStaff'
+import ClockActivities from '../pages/Admin/ClockActivities'
 import SecurityDashboard from '../pages/Security/Dashboard'
 import CEODashboard from '../pages/CEO/Dashboard'
 
 export default function AppRouter() {
   return (
     <Routes>
-      <Route path="/" element={<IndexPage />} />
+      {/* Redirect root to staff login */}
+      <Route path="/" element={<Navigate to="/staff" replace />} />
 
       {/* Logins */}
       <Route path="/staff" element={<LoginStaff />} />
@@ -33,13 +37,17 @@ export default function AppRouter() {
       <Route element={<RequireAuth roles={['staff']} />}>
         <Route path="/clock" element={<Layout><Clock /></Layout>} />
         <Route path="/staff-dashboard" element={<Layout><StaffDashboard /></Layout>} />
+        <Route path="/staff/request-leave" element={<Layout><RequestLeave /></Layout>} />
         <Route path="/manager-dashboard" element={<Layout variant="manager"><ManagerDashboard /></Layout>} />
+        <Route path="/manager/leave-requests" element={<Layout variant="manager"><LeaveRequests /></Layout>} />
       </Route>
 
       {/* Admin */}
       <Route element={<RequireAuth roles={['admin']} />}>
         <Route path="/admin-dashboard" element={<Layout><AdminDashboard /></Layout>} />
+        <Route path="/admin/register-staff" element={<Layout><RegisterStaff /></Layout>} />
         <Route path="/admin/manage-staff" element={<Layout><ManageStaff /></Layout>} />
+        <Route path="/admin/clock-activities" element={<Layout><ClockActivities /></Layout>} />
       </Route>
 
       {/* Security */}
